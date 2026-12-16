@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portofolio IT Business Analyst — Azis Zakaria
 
-## Getting Started
+Portofolio profesional **Azis Zakaria, IT Business Analyst**: pengalaman (ERP, BPMN, system analysis, UAT), studi kasus dengan artefak interaktif pan & zoom, dan form kontak yang tersimpan ke Supabase.
 
-First, run the development server:
+**Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · shadcn/ui (Radix) · Supabase · Zod + React Hook Form · lucide-react · react-zoom-pan-pinch · next-themes.
+
+## Menjalankan lokal
 
 ```bash
+npm install
+cp .env.example .env.local   # isi nilai Supabase bila sudah ada
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3000](http://localhost:3000). Tanpa env Supabase, aplikasi tetap berjalan memakai data fallback (`src/lib/supabase/fallback-data.ts`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Tujuan | Perintah |
+| --- | --- |
+| Dev server | `npm run dev` |
+| Build produksi | `npm run build` |
+| Typecheck | `npm run typecheck` |
+| Lint | `npm run lint` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Setup Supabase
 
-## Learn More
+1. Buat project di [supabase.com](https://supabase.com) (region terdekat, mis. Singapore).
+2. Di **SQL Editor**, jalankan berurutan:
+   1. `supabase/migrations/001_initial_schema.sql`
+   2. `supabase/migrations/002_storage_buckets.sql`
+   3. `supabase/migrations/003_add_experience_logo.sql`
+   4. `supabase/seed.sql`
+3. Ambil **Project Settings → API**:
+   - `Project URL` → `NEXT_PUBLIC_SUPABASE_URL`
+   - `anon public key` → `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+4. Isi kedua nilai itu ke `.env.local` (lokal) dan ke Environment Variables di Vercel (produksi).
 
-To learn more about Next.js, take a look at the following resources:
+> Form kontak menyimpan ke tabel `contact_messages` lewat RLS policy `Public insert contact_messages` (anon key cukup, tidak perlu service role key).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy ke Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Push repo ini ke GitHub (lihat langkah di bawah).
+2. Buka [vercel.com/new](https://vercel.com/new), import repository GitHub tersebut.
+3. Framework preset terdeteksi otomatis: **Next.js** — biarkan Build Command `npm run build`, Output default.
+4. Tambahkan Environment Variables:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `NEXT_PUBLIC_SITE_URL` → `https://<domain-vercel-anda>` (dipakai untuk metadata SEO, `sitemap.xml`, dan `robots.txt`)
+5. Klik **Deploy**. Setelah selesai, setiap push ke branch `main` akan otomatis deploy ulang.
 
-## Deploy on Vercel
+## Setup GitHub
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+git remote add origin https://github.com/<username>/<nama-repo>.git
+git branch -M main
+git push -u origin main
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Setelah repo ada di GitHub, sambungkan ke Vercel lewat **Add New → Project → Import Git Repository**.

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#F1F1EC"/>
+  <rect x="24" y="24" width="752" height="452" rx="24" fill="#FAFAF7" stroke="#E2E2D9" stroke-width="1.5"/>
+  <rect x="64" y="64" width="128" height="30" rx="15" fill="#CDF45F"/>
+  <text x="84" y="84" fill="#0C0C0B" font-family="monospace" font-size="12" font-weight="700" letter-spacing="1">ERP &amp; BPMN</text>
+  <text x="64" y="156" fill="#0C0C0B" font-family="sans-serif" font-size="30" font-weight="600" letter-spacing="-1">Implementasi Odoo 18 &amp; Data Master</text>
+  <text x="64" y="190" fill="#6B6B62" font-family="sans-serif" font-size="17">PT Batu Wangi Putra Sejahtera</text>
+  <line x1="64" y1="226" x2="736" y2="226" stroke="#E2E2D9" stroke-width="1.5"/>
+  <rect x="64" y="256" width="210" height="120" rx="20" fill="#F1F1EC"/>
+  <text x="88" y="306" fill="#0C0C0B" font-family="monospace" font-size="32" font-weight="700">±7.950</text>
+  <text x="88" y="340" fill="#6B6B62" font-family="sans-serif" font-size="14">Data Master Termigrasi</text>
+  <rect x="296" y="256" width="210" height="120" rx="20" fill="#F1F1EC"/>
+  <text x="320" y="306" fill="#0C0C0B" font-family="monospace" font-size="28" font-weight="700">19</text>
+  <text x="320" y="340" fill="#6B6B62" font-family="sans-serif" font-size="14">Pengguna Go-Live</text>
+  <rect x="528" y="256" width="208" height="120" rx="20" fill="#CDF45F"/>
+  <text x="552" y="306" fill="#0C0C0B" font-family="monospace" font-size="28" font-weight="700">Odoo 18</text>
+  <text x="552" y="340" fill="#0C0C0B" fill-opacity="0.65" font-family="sans-serif" font-size="14">Implementasi ERP</text>
+</svg>
